@@ -34,31 +34,31 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ choices, onSelect })
   };
 
   return (
-    <div className="absolute inset-0 bg-slate-950/80 z-30 flex items-center justify-center p-6 select-none animate-in fade-in duration-200">
-      <div className="max-w-3xl w-full bg-[#202531] border border-[#414b66] rounded-xl p-6 shadow-2xl">
+    <div className="absolute inset-0 bg-slate-950/80 z-30 flex items-center justify-center p-3 pb-24 sm:p-6 select-none animate-in fade-in duration-200 overflow-y-auto">
+      <div className="max-w-3xl w-full bg-[#202531] border border-[#414b66] rounded-xl p-4 sm:p-6 shadow-2xl max-h-full overflow-y-auto my-auto">
         {/* Header styled like Godot Inspector */}
-        <div className="border-b border-[#323a4e] pb-4 mb-6 flex justify-between items-center">
+        <div className="border-b border-[#323a4e] pb-3 mb-4 sm:pb-4 sm:mb-6 flex justify-between items-center">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
               <span className="w-2 h-2 rounded-full bg-sky-400"></span>
               <span>Árvore de Cenas · Compilação de Novo Nó</span>
             </div>
-            <h2 className="text-2xl font-black text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
               Subida de Nível: Escolha um Nó Godot
             </h2>
           </div>
-          <span className="text-xs text-slate-400 font-mono-numbers bg-slate-900/60 px-2.5 py-1 rounded border border-slate-700/60">
+          <span className="hidden sm:inline text-xs text-slate-400 font-mono-numbers bg-slate-900/60 px-2.5 py-1 rounded border border-slate-700/60">
             [1, 2 ou 3 para escolher]
           </span>
         </div>
 
         {/* Upgrade Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           {choices.map((choice, index) => (
             <button
               key={choice.type}
               onClick={() => onSelect(choice.type)}
-              className="text-left bg-[#262c3b] hover:bg-[#2d3547] border border-[#3f4a64] hover:border-sky-400 rounded-lg p-5 transition-all flex flex-col justify-between group cursor-pointer shadow-md hover:-translate-y-1"
+              className="text-left bg-[#262c3b] hover:bg-[#2d3547] border border-[#3f4a64] hover:border-sky-400 rounded-lg p-3 sm:p-5 transition-all flex flex-col justify-between group cursor-pointer shadow-md hover:-translate-y-1"
             >
               <div>
                 <div className="flex justify-between items-start mb-3">
@@ -85,7 +85,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({ choices, onSelect })
               </div>
 
               <div>
-                <p className="text-[10px] text-slate-400 italic border-t border-slate-700/50 pt-2 mb-3">
+                <p className="hidden sm:block text-[10px] text-slate-400 italic border-t border-slate-700/50 pt-2 mb-3">
                   {choice.lore}
                 </p>
                 <div className="w-full py-2 bg-sky-600/20 group-hover:bg-sky-500 text-sky-300 group-hover:text-white text-xs font-bold text-center rounded transition-all">

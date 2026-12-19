@@ -7,7 +7,7 @@ interface HowToPlayModalProps {
 
 export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ onClose }) => {
   return (
-    <div className="absolute inset-0 bg-slate-950/85 z-40 flex items-center justify-center p-4 sm:p-6 select-none animate-in fade-in duration-200">
+    <div className="absolute inset-0 bg-slate-950/85 z-40 flex items-center justify-center p-4 pb-24 sm:p-6 select-none animate-in fade-in duration-200">
       <div className="max-w-2xl w-full max-h-[85vh] bg-[#202531] border border-[#414b66] rounded-xl flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-[#323a4e] flex justify-between items-center bg-[#1b202b]">
@@ -42,6 +42,14 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ onClose }) => {
               <div className="p-2.5 bg-[#1b202b] border border-slate-700/60 rounded flex justify-between items-center">
                 <span className="text-slate-400 font-sans">Movimentação:</span>
                 <span className="font-bold text-sky-300">W, A, S, D / Setas</span>
+              </div>
+              <div className="p-2.5 bg-[#1b202b] border border-slate-700/60 rounded flex justify-between items-center">
+                <span className="text-slate-400 font-sans">Mover no celular:</span>
+                <span className="font-bold text-sky-300">Arraste na tela (joystick)</span>
+              </div>
+              <div className="p-2.5 bg-[#1b202b] border border-slate-700/60 rounded flex justify-between items-center">
+                <span className="text-slate-400 font-sans">Dash / Vulkan no celular:</span>
+                <span className="font-bold text-sky-300">Botões na tela</span>
               </div>
               <div className="p-2.5 bg-[#1b202b] border border-slate-700/60 rounded flex justify-between items-center">
                 <span className="text-slate-400 font-sans">Disparar Projéteis:</span>
@@ -102,6 +110,9 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ onClose }) => {
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>Glitches e Telegrafia de Ataque</span>
             </h3>
+            <p className="mb-2">
+              Objetivo: sobreviva o máximo que conseguir às ondas de glitches. Ao subir de nível, escolha 1 dos 3 nós oferecidos: cada nó instala um poder novo ou fortalece um poder que você já tem.
+            </p>
             <p className="mb-2">
               Inimigos perigosos avisam seus ataques antes de golpear. Quando vir uma <strong className="text-red-400">linha tracejada vermelha</strong> ou um <strong className="text-pink-400">círculo rosa em expansão</strong>, use o <strong className="text-sky-300">Dash (Shift)</strong> imediatamente para sair da trajetória!
             </p>

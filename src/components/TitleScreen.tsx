@@ -24,7 +24,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onToggle3D
 }) => {
   return (
-    <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-8 sm:p-12 z-20">
+    <div className="absolute inset-0 pointer-events-none flex flex-col justify-between px-8 pt-8 pb-24 sm:p-12 sm:pb-24 z-20">
       {/* Top Bar Status / Utility */}
       <div className="flex justify-between items-center w-full">
         <div className="flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-sky-400/80">
@@ -141,6 +141,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       {/* Flat Control Hint Line required by Game Craft */}
       <div className="w-full text-center">
         <div className="inline-block px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-800/80 text-xs sm:text-sm text-slate-400 font-mono-numbers">
+          <div className="mb-1">
+            <span className="text-sky-300 font-semibold">No celular: arraste na tela</span> para mover (joystick virtual)
+            <span className="mx-2 text-slate-600">·</span>
+            <span className="text-sky-300 font-semibold">Botões Dash e Vulkan</span> na tela
+          </div>
           <span className="text-sky-300 font-semibold">WASD / Setas</span> Mover
           <span className="mx-2 text-slate-600">·</span>
           <span className="text-sky-300 font-semibold">Espaço / Clique</span> Atirar

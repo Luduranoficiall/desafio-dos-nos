@@ -88,6 +88,9 @@ export class GameEngine {
   private isMouseDown = false;
   private dashBuffered = false;
   private dashBufferTimer = 0;
+  // Virtual joystick (touch): drag anywhere on the canvas to move
+  private touchJoystick = { active: false, startX: 0, startY: 0, curX: 0, curY: 0 };
+  private touchMoveVec = { x: 0, y: 0 };
 
   constructor(canvas: HTMLCanvasElement, callbacks: GameCallbacks) {
     this.canvas = canvas;
@@ -164,6 +167,8 @@ export class GameEngine {
       this.keysHeld = {};
       this.keysJustPressed = {};
       this.isMouseDown = false;
+      this.touchJoystick.active = false;
+      this.touchMoveVec = { x: 0, y: 0 };
     });
 
     this.canvas.addEventListener('mousemove', (e) => {
@@ -189,7 +194,9 @@ export class GameEngine {
 
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
-    // Mobile touch controls support
+    // Mobile touch controls: floating virtual joystick.
+    // Touch and drag anywhere on the canvas: the drag direction moves the
+    // player (and also aims/fires, as before). Release stops movement.
     this.canvas.addEventListener('touchstart', (e) => {
       if (this.state === 'TITLE') {
         this.startGame();
@@ -198,20 +205,48 @@ export class GameEngine {
         this.mousePos.x = touch.clientX;
         this.mousePos.y = touch.clientY;
         this.isMouseDown = true;
+        this.touchJoystick = {
+          active: true,
+          startX: touch.clientX,
+          startY: touch.clientY,
+          curX: touch.clientX,
+          curY: touch.clientY
+        };
+        this.touchMoveVec = { x: 0, y: 0 };
+        if (this.state === 'PLAYING') e.preventDefault();
       }
-    }, { passive: true });
+    }, { passive: false });
 
     this.canvas.addEventListener('touchmove', (e) => {
       if (e.touches.length > 0) {
         const touch = e.touches[0];
         this.mousePos.x = touch.clientX;
         this.mousePos.y = touch.clientY;
+        if (this.touchJoystick.active) {
+          this.touchJoystick.curX = touch.clientX;
+          this.touchJoystick.curY = touch.clientY;
+          const dx = touch.clientX - this.touchJoystick.startX;
+          const dy = touch.clientY - this.touchJoystick.startY;
+          const len = Math.hypot(dx, dy);
+          const deadzone = 10;
+          if (len > deadzone) {
+            this.touchMoveVec = { x: dx / len, y: dy / len };
+          } else {
+            this.touchMoveVec = { x: 0, y: 0 };
+          }
+        }
+        // Keep the page from scrolling while playing by touch
+        if (this.state === 'PLAYING') e.preventDefault();
       }
-    }, { passive: true });
+    }, { passive: false });
 
-    this.canvas.addEventListener('touchend', () => {
+    const endTouch = () => {
       this.isMouseDown = false;
-    });
+      this.touchJoystick.active = false;
+      this.touchMoveVec = { x: 0, y: 0 };
+    };
+    this.canvas.addEventListener('touchend', endTouch);
+    this.canvas.addEventListener('touchcancel', endTouch);
   }
 
   public startGame() {
@@ -431,6 +466,12 @@ export class GameEngine {
     if (this.keysHeld['KeyS'] || this.keysHeld['ArrowDown']) dy += 1;
     if (this.keysHeld['KeyA'] || this.keysHeld['ArrowLeft']) dx -= 1;
     if (this.keysHeld['KeyD'] || this.keysHeld['ArrowRight']) dx += 1;
+
+    // Virtual joystick (touch) movement
+    if (this.touchJoystick.active) {
+      dx += this.touchMoveVec.x;
+      dy += this.touchMoveVec.y;
+    }
 
     // Normalize diagonal movement
     const len = Math.hypot(dx, dy);
@@ -1351,6 +1392,30 @@ export class GameEngine {
     this.renderFloatingTexts(ctx);
 
     ctx.restore();
+
+    // 11. Virtual joystick (touch), drawn in screen space while dragging
+    if (this.state === 'PLAYING' && this.touchJoystick.active) {
+      const j = this.touchJoystick;
+      const knobDist = Math.min(52, Math.hypot(j.curX - j.startX, j.curY - j.startY));
+      const knobAngle = Math.atan2(j.curY - j.startY, j.curX - j.startX);
+      const knobX = j.startX + Math.cos(knobAngle) * knobDist;
+      const knobY = j.startY + Math.sin(knobAngle) * knobDist;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(j.startX, j.startY, 52, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(71, 140, 191, 0.15)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(104, 182, 243, 0.6)';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(knobX, knobY, 24, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(104, 182, 243, 0.45)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   private renderBackground(ctx: CanvasRenderingContext2D, width: number, height: number) {

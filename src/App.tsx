@@ -127,7 +127,7 @@ export default function App() {
       {/* Isolated WebGL/Canvas Viewport Container */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full block cursor-crosshair"
+        className="absolute inset-0 w-full h-full block cursor-crosshair touch-none"
       />
 
       {/* FULL-VIEWPORT GAME SHELL OVERLAYS */}

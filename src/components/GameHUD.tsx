@@ -44,11 +44,11 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   };
 
   return (
-    <div className="absolute inset-0 pointer-events-none p-4 sm:p-6 flex flex-col justify-between z-10 select-none">
+    <div className="absolute inset-0 pointer-events-none px-4 pt-4 pb-20 sm:px-6 sm:pt-6 sm:pb-20 flex flex-col justify-between z-10 select-none">
       {/* TOP PERIMETER ROW */}
-      <div className="flex justify-between items-start w-full">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start w-full">
         {/* Top-Left Cluster: Godot HP & Scene Level */}
-        <div className="flex flex-col gap-1.5 bg-slate-950/80 border border-slate-800/90 rounded-lg p-2.5 min-w-[220px]">
+        <div className="flex flex-col gap-1.5 bg-slate-950/80 border border-slate-800/90 rounded-lg p-2.5 w-full sm:w-auto sm:min-w-[220px]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               {/* Mini Godot Icon */}
@@ -84,7 +84,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </div>
 
         {/* Top-Right Cluster: Telemetry & Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
           <div className="flex items-center gap-4 bg-slate-950/80 border border-slate-800/90 rounded-lg px-3.5 py-2 font-mono-numbers">
             <div className="flex flex-col text-right">
               <span className="text-[10px] uppercase tracking-wider text-slate-400">Tempo</span>
@@ -126,9 +126,9 @@ export const GameHUD: React.FC<GameHUDProps> = ({
       </div>
 
       {/* BOTTOM PERIMETER ROW */}
-      <div className="flex justify-between items-end w-full">
+      <div className="flex flex-wrap justify-between items-end w-full gap-2">
         {/* Bottom-Left Cluster: Active Scene Graph Nodes */}
-        <div className="flex flex-col gap-1 bg-slate-950/80 border border-slate-800/90 rounded-lg p-2 max-w-sm">
+        <div className="flex flex-col gap-1 bg-slate-950/80 border border-slate-800/90 rounded-lg p-2 max-w-[168px] sm:max-w-sm">
           <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-1">
             Nós Compilados na Árvore
           </span>
